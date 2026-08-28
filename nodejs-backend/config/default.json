@@ -1,0 +1,71 @@
+{
+    "host": "localhost",
+    "projectName": "ecommerce-app-099ca0",
+    "clientUrl": "http://localhost:3000",
+    "env": "dev",
+    "port": "3030",
+    "paginate": {
+        "default": 1000,
+        "max": 5000
+    },
+    "mongodb": "mongodb://localhost:27017/ecommerce-app-099ca0",
+    "releasesFolder": "releases",
+    "resourcesFolder": "resources",
+    "passwordReset": {
+        "tokenExpiresIn": "30m",
+        "requestIntervalInMinutes": 5
+    },
+    "verifyEmail": {
+        "tokenExpiresIn": "1d",
+        "requestIntervalInMinutes": 1
+    },
+    "public": "../public/",
+    "authentication": {
+        "entity": "user",
+        "service": "users",
+        "secret": "7f0090a435a411dfb1a26e7e2e2f80e1a20ace4f0900f7d55fead4aa197c3130",
+        "authStrategies": [
+            "jwt",
+            "local"
+        ],
+        "jwtOptions": {
+            "header": {
+                "type": "access"
+            },
+            "audience": "http://localhost:3000",
+            "issuer": "Code Bridge Sdn Bhd",
+            "algorithm": "HS256",
+            "expiresIn": "1d"
+        },
+        "local": {
+            "usernameField": "email",
+            "passwordField": "password"
+        },
+        "oauth": {
+            "redirect": "/",
+            "auth0": {
+                "key": "<auth0 oauth key>",
+                "secret": "<auth0 oauth secret>",
+                "subdomain": "<auth0 subdomain>",
+                "scope": [
+                    "profile",
+                    "openid",
+                    "email"
+                ]
+            }
+        }
+    },
+    "redis": {
+        "host": "localhost",
+        "port": 6379
+    },
+    "passwordPolicy": {
+        "minLength": 6,
+        "maxLength": 128,
+        "uppercase": true,
+        "lowercase": true,
+        "digits": true,
+        "symbols": true,
+        "prohibited": true
+    }
+}
